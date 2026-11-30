@@ -25,6 +25,10 @@ def role_to_streamlit(role):
 if "chat" not in st.session_state:
     st.session_state.chat = model.start_chat(history = [])
 
+if st.sidebar.button("Clear Chat"):
+    st.session_state.chat = model.start_chat(history = [])
+    st.rerun()
+
 # Display Form Title
 st.title("Chat with Google Gemini-Pro!")
 
